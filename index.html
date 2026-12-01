@@ -10,44 +10,55 @@ body{margin:0;background:#f4f3ef;color:#252525;font:15px system-ui,sans-serif}
 header{padding:22px 5%;background:#222;color:#fff}
 header h1{margin:0;font-size:25px}
 header p{margin:6px 0 0;color:#d1d1d1}
-main{max-width:1280px;margin:auto;padding:20px;display:grid;grid-template-columns:340px 1fr;gap:22px}
+main{max-width:1280px;margin:auto;padding:20px;display:grid;grid-template-columns:340px minmax(0,1fr);gap:22px;align-items:start}
 section{background:#fff;border:1px solid #ddd;border-radius:14px;padding:18px;margin-bottom:14px}
 h2{font-size:17px;margin:0 0 14px}
 label{display:block;margin:12px 0 4px}
 input[type=range]{width:100%;accent-color:#333}
-button,select,input[type=number],input[type=text]{font:inherit;border:1px solid #ccc;border-radius:7px;padding:9px;background:#fff;color:#222}
+button,select,input[type=text]{font:inherit;border:1px solid #ccc;border-radius:7px;padding:9px;background:#fff;color:#222}
 button{cursor:pointer}
 button.primary{background:#222;color:#fff;border-color:#222}
-button:hover{filter:brightness(.96)}
+button.active{background:#3d6db5;color:#fff;border-color:#3d6db5}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:hover:not(:disabled){filter:brightness(.96)}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .palette{display:grid;gap:6px}
 .color{display:flex;align-items:center;gap:7px}
-.color input[type=color]{width:42px;height:34px;border:0;background:none;padding:0}
-.color input[type=text]{width:100%;min-width:0;border:1px solid #ddd;padding:7px;border-radius:5px}
+.color select{min-width:0;flex:1}
 .preview{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 canvas{width:100%;height:auto;display:block;background:#222;border-radius:4px}
-#out{touch-action:none;cursor:crosshair}
+#original,#out{user-select:none;-webkit-user-select:none}
+#original{cursor:grab;touch-action:none}
+#out{touch-action:auto;cursor:default}
+body.editing #out{touch-action:none;cursor:crosshair}
 .muted{color:#666;font-size:13px}
+.small{font-size:12px;color:#777}
 table{border-collapse:collapse;width:100%}
 td,th{text-align:left;padding:8px;border-bottom:1px solid #eee;vertical-align:middle}
-i.dot{display:inline-block;width:16px;height:16px;border:1px solid #888;border-radius:50%;vertical-align:middle;margin-right:8px}
-#paint button{width:32px;height:32px;border-radius:50%;padding:0}
+i.dot{display:inline-block;width:16px;height:16px;border:1px solid #888;border-radius:50%;vertical-align:middle;margin-right:8px;flex:none}
+#paint button.sw{width:32px;height:32px;border-radius:50%;padding:0}
 #paint button.sel{outline:3px solid #777;outline-offset:2px}
 .remap-list{display:grid;gap:8px}
 .remap-row{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
 .arrow{font-weight:700;color:#666;text-align:center}
-.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid #ddd;border-radius:999px;padding:7px 10px;background:#fafafa;min-height:42px}
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid #ddd;border-radius:999px;padding:7px 10px;background:#fafafa;min-height:42px;min-width:0}
 .badge span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .small-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .notice{background:#faf7e8;border:1px solid #eadca2;padding:10px 12px;border-radius:10px;color:#5d4f15;font-size:13px}
-@media(max-width:800px){main{grid-template-columns:1fr;padding:12px}.preview{grid-template-columns:1fr 1fr}}
-@media(max-width:640px){.preview{grid-template-columns:1fr}.remap-row{grid-template-columns:1fr}.arrow{display:none}}
-@media print{header,aside,.actions,#originalWrap,#paint,.muted,.small-actions,.notice{display:none!important}main,.preview{display:block}section{border:0}canvas{max-width:16cm;margin:auto}}
-
-@media(min-width:801px){main{align-items:start;grid-template-columns:340px minmax(0,1fr)}aside{position:sticky;top:12px;max-height:calc(100dvh - 24px);overflow:auto;padding-right:8px}article{min-width:0}#previewSection{position:sticky;top:12px;z-index:2}#previewSection .preview canvas{max-height:56vh;object-fit:contain}}
-@media(max-width:800px){#liveMini{position:sticky;top:0;z-index:8;background:#fff;padding:8px;border-bottom:1px solid #ddd;display:flex;align-items:center;gap:10px}#liveMini canvas{width:110px;height:110px}main{display:flex;flex-direction:column}aside,article{width:100%}}
+.editTools{position:sticky;top:0;background:#fff;padding:8px 0;z-index:3}
+.toolGroup{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+#paintPanel[hidden],#instructions[hidden]{display:none}
+#frameHint{margin-top:8px}
+@media(min-width:801px){aside{position:sticky;top:12px;max-height:calc(100dvh - 24px);overflow:auto;padding-right:8px}#previewSection{position:sticky;top:12px;z-index:2}#previewSection .preview canvas{max-height:56vh;object-fit:contain}}
+@media(max-width:800px){main{grid-template-columns:1fr;padding:12px}#liveMini{position:sticky;top:0;z-index:8;background:#fff;padding:8px;border-bottom:1px solid #ddd;display:flex;align-items:center;gap:10px}#liveMini canvas{width:110px;height:110px}.preview{grid-template-columns:1fr}.remap-row{grid-template-columns:1fr}.arrow{display:none}}
 @media(min-width:801px){#liveMini{display:none}}
-body.editing{overflow:hidden}body.editing #previewSection{position:fixed;inset:0;z-index:50;margin:0;border-radius:0;overflow:auto;padding:12px;background:white}body.editing #previewSection .preview{grid-template-columns:1fr 1fr}@media(max-width:640px){body.editing #previewSection .preview{grid-template-columns:1fr}}body.editing #previewSection .preview canvas{max-height:none;object-fit:contain}body.editing #previewSection .preview{min-width: min(100%, 650px)}body.editing #previewSection .preview>div{min-width:0}body.editing #previewSection .preview canvas{width:100%}#paintPanel[hidden],#instructions[hidden]{display:none}#out{touch-action:auto;cursor:default}body.editing #out{touch-action:none;cursor:crosshair}.color select{min-width:0;flex:1}.remap-row select{min-width:0;width:100%}.badge{min-width:0}.editTools{position:sticky;top:0;background:white;padding:8px 0;z-index:3}@media print{#liveMini,.editTools,#patternToggle,#projects{display:none!important}#instructions{display:block!important}#previewSection{position:static!important}aside{display:none!important}}
+body.editing{overflow:hidden}
+body.editing #previewSection{position:fixed;inset:0;z-index:50;margin:0;border-radius:0;overflow:auto;padding:12px;background:#fff}
+body.editing #previewSection .preview{grid-template-columns:1fr 1fr}
+body.editing #previewSection .preview canvas{max-height:none;object-fit:contain;width:100%}
+body.editing #previewSection .preview>div{min-width:0}
+@media(max-width:640px){body.editing #previewSection .preview{grid-template-columns:1fr}}
+@media print{header,aside,.actions,#originalWrap,.muted,.small-actions,.notice,#liveMini,.editTools,#patternToggle,#projects{display:none!important}main,.preview{display:block}section{border:0}canvas{max-width:16cm;margin:auto}#instructions{display:block!important}#previewSection{position:static!important}}
 </style>
 </head>
 <body>
@@ -55,7 +66,8 @@ body.editing{overflow:hidden}body.editing #previewSection{position:fixed;inset:0
   <h1>Estudio de mosaicos LEGO</h1>
   <p>Convierte una fotografía en un cuadro construible, pieza por pieza.</p>
 </header>
-<div id="liveMini"><canvas id="mini" width="192" height="192"></canvas><div><b>Vista previa en vivo</b><br><button onclick="document.getElementById('previewSection').scrollIntoView()">Ver grande</button></div></div><main>
+<div id="liveMini"><canvas id="mini" width="192" height="192"></canvas><div><b>Vista previa en vivo</b><br><button onclick="document.getElementById('previewSection').scrollIntoView({behavior:'smooth'})">Ver grande</button></div></div>
+<main>
   <aside>
     <section>
       <h2>1. Fotografía</h2>
@@ -66,16 +78,13 @@ body.editing{overflow:hidden}body.editing #previewSection{position:fixed;inset:0
       <select id="size"><option>16</option><option>32</option><option selected>48</option><option>64</option><option>96</option></select> × <span id="dim">48</span>
     </section>
 
-
-
     <section>
-      <h2>2. Encuadre y ajustes</h2>      <label>Zoom</label>
-      <input id="zoom" type="range" min="1" max="4" step=".01" value="1">
-      <label>Encuadre horizontal</label>
-      <input id="px" type="range" min="-1" max="1" step=".01" value="0">
-      <label>Encuadre vertical</label>
-      <input id="py" type="range" min="-1" max="1" step=".01" value="0">
-
+      <h2>2. Encuadre y ajustes</h2>
+      <p class="muted">El encuadre ahora se hace directamente sobre la imagen de referencia: arrastra para mover. En computadora usa la rueda del mouse para zoom; en móvil intenta pellizcar.</p>
+      <div class="small-actions">
+        <button id="resetFrame">Restablecer encuadre</button>
+      </div>
+      <p id="frameHint" class="small">Zoom actual: <span id="zoomLabel">1.00×</span></p>
       <label>Brillo</label>
       <input id="bright" type="range" min="-100" max="100" value="0">
       <label>Contraste</label>
@@ -90,7 +99,10 @@ body.editing{overflow:hidden}body.editing #previewSection{position:fixed;inset:0
       <select id="preset">
         <option value="lego" selected>LEGO · piezas redondas 1×1</option>
         <option value="legoArt">LEGO Art / retrato</option>
-        <option value="pop">Pop art (6 colores)</option>
+        <option value="set31197">LEGO Art 31197 · Marilyn Monroe</option>
+        <option value="set31205">LEGO Art 31205 · Jim Lee Batman</option>
+        <option value="set31198">LEGO Art 31198 · The Beatles</option>
+        <option value="pop">Pop art</option>
         <option value="natural">Tonos naturales</option>
         <option value="gray">Escala de grises</option>
       </select>
@@ -99,10 +111,10 @@ body.editing{overflow:hidden}body.editing #previewSection{position:fixed;inset:0
         <option value="near" selected>Color más parecido</option>
         <option value="tone">Por luminosidad</option>
       </select>
-      <p class="muted">Selecciona colores del catálogo de piezas redondas 1×1. Cambiar la paleta recalcula la imagen.</p>
+      <p class="muted">Selecciona colores del catálogo LEGO y prueba combinaciones ya armadas.</p>
       <div id="palette" class="palette"></div>
       <button id="add" style="margin-top:10px">+ Añadir color</button>
-    
+
       <p class="muted">Cambia la asignación sin volver a procesar la fotografía. Ejemplo: azul → rosa, amarillo → negro.</p>
       <div class="small-actions">
         <button id="rotatePrev">Rotar ←</button>
@@ -110,9 +122,20 @@ body.editing{overflow:hidden}body.editing #previewSection{position:fixed;inset:0
         <button id="resetMap">Restablecer asignación</button>
       </div>
       <div id="remap" class="remap-list" style="margin-top:12px"></div>
-      <p class="muted">Al cambiar la asignación, se reemplazan todos los puntos de ese color. Los retoques manuales conservan su color al reasignar.</p>
+      <p class="muted">Los retoques manuales se mantienen por encima de la reasignación, salvo que recalcules la foto o cambies el encuadre.</p>
     </section>
-  <section id="projects"><h2>4. Proyectos</h2><input id="projectName" type="text" placeholder="Nombre del proyecto" style="width:100%"><div class="small-actions"><button id="saveProject">Guardar archivo</button><button id="openProject">Abrir proyecto</button><input id="projectFile" type="file" accept=".json,application/json" hidden></div><p class="muted" id="projectStatus">Guarda la foto, ajustes, colores y retoques en un archivo JSON.</p></section></aside>
+
+    <section id="projects">
+      <h2>4. Proyectos</h2>
+      <input id="projectName" type="text" placeholder="Nombre del proyecto" style="width:100%">
+      <div class="small-actions">
+        <button id="saveProject">Guardar archivo</button>
+        <button id="openProject">Abrir proyecto</button>
+        <input id="projectFile" type="file" accept=".json,application/json" hidden>
+      </div>
+      <p class="muted" id="projectStatus">Guarda la foto, encuadre, ajustes, colores y retoques en un archivo JSON.</p>
+    </section>
+  </aside>
 
   <article>
     <section id="previewSection">
@@ -121,6 +144,7 @@ body.editing{overflow:hidden}body.editing #previewSection{position:fixed;inset:0
         <div id="originalWrap">
           <p class="muted">Fotografía encuadrada</p>
           <canvas id="original" width="576" height="576"></canvas>
+          <p class="small">Arrastra dentro de la imagen para mover el encuadre. Usa rueda del mouse o pellizca para acercar/alejar.</p>
         </div>
         <div>
           <p class="muted">Mosaico de piezas redondas</p>
@@ -129,11 +153,26 @@ body.editing{overflow:hidden}body.editing #previewSection{position:fixed;inset:0
       </div>
       <p id="status" class="muted">Carga una fotografía para comenzar. La muestra inicial es una ilustración.</p>
       <button onclick="document.querySelector('aside').scrollIntoView({behavior:'smooth'})" style="margin-bottom:14px">Volver a los ajustes</button>
-      <div class="row editTools"><button id="editToggle" class="primary">Retoque manual</button><button id="editZoom" hidden>Ampliar mosaico</button></div><div id="paintPanel" hidden><h2>Retoque manual</h2>
-      <div id="paint" class="row"></div>
-      <p class="muted">Selecciona un color y pinta directamente sobre el mosaico. Cambiar el encuadre o los ajustes recalcula el diseño y elimina los retoques.</p>
-      </div><div class="row actions">
-        <button id="undo">Deshacer retoques</button>
+
+      <div class="row editTools">
+        <button id="editToggle" class="primary">Retoque manual</button>
+        <button id="editZoom" hidden>Ampliar mosaico</button>
+      </div>
+
+      <div id="paintPanel" hidden>
+        <h2>Retoque manual</h2>
+        <div class="toolGroup">
+          <button id="toolPaint" class="active">Pintar</button>
+          <button id="toolPick">Selector de color</button>
+          <button id="stepUndo">Deshacer</button>
+          <button id="stepRedo">Rehacer</button>
+        </div>
+        <div id="paint" class="row"></div>
+        <p id="editStatus" class="muted">Modo pintar activo. Selecciona un color y toca el mosaico para colorear.</p>
+      </div>
+
+      <div class="row actions">
+        <button id="clearEdits">Borrar retoques</button>
         <button class="primary" id="png">Exportar PNG</button>
         <button id="csv">Patrón CSV</button>
         <button id="print">Imprimir instructivo</button>
@@ -147,10 +186,11 @@ body.editing{overflow:hidden}body.editing #previewSection{position:fixed;inset:0
         <thead><tr><th>Color</th><th>Piezas</th></tr></thead>
         <tbody id="counts"></tbody>
       </table>
-      <div class="notice" style="margin-top:12px">Catálogo de referencia: BrickLink, pieza 98138. Selección de colores opacos; los tonos RGB son aproximaciones digitales. No garantiza existencias ni cantidades.</div>
+      <div class="notice" style="margin-top:12px">Las paletas 31197, 31205 y 31198 quedaron integradas como opciones predeterminadas inspiradas en esos sets. Decisión tomada sin una verificación pieza por pieza del inventario original del set; si quieres, después puedo dejar una versión todavía más estricta.</div>
     </section>
 
-    <button id="patternToggle" class="primary" style="margin-bottom:12px">Mostrar patrón de construcción</button><section id="instructions" hidden>
+    <button id="patternToggle" class="primary" style="margin-bottom:12px">Mostrar patrón de construcción</button>
+    <section id="instructions" hidden>
       <h2>Patrón de construcción</h2>
       <p class="muted">Cada número corresponde al color del inventario. Los bloques se leen de izquierda a derecha y de arriba abajo.</p>
       <div id="blocks"></div>
@@ -161,66 +201,35 @@ body.editing{overflow:hidden}body.editing #previewSection{position:fixed;inset:0
 <script>
 const $ = id => document.getElementById(id);
 
+const catalog = [
+  ['Black', '#05131D'], ['White', '#FFFFFF'], ['Light Bluish Gray', '#A0A5A9'], ['Dark Bluish Gray', '#6C6E68'],
+  ['Tan', '#E4CD9E'], ['Dark Tan', '#958A73'], ['Nougat', '#D09168'], ['Reddish Brown', '#582A12'], ['Dark Brown', '#352100'],
+  ['Yellow', '#F2CD37'], ['Red', '#C91A09'], ['Blue', '#0055BF'], ['Bright Pink', '#E4ADC8'], ['Dark Pink', '#C870A0'],
+  ['Magenta', '#923978'], ['Orange', '#FE8A18'], ['Dark Orange', '#A95500'], ['Bright Light Orange', '#F8BB3D'],
+  ['Bright Light Yellow', '#FFF03A'], ['Green', '#237841'], ['Bright Green', '#4B9F4A'], ['Dark Green', '#184632'],
+  ['Lime', '#BBE90B'], ['Olive Green', '#9B9A5A'], ['Sand Green', '#A0BCAC'], ['Dark Blue', '#0A3463'],
+  ['Dark Azure', '#078BC9'], ['Medium Azure', '#36AEBF'], ['Medium Blue', '#5A93DB'], ['Bright Light Blue', '#9FC3E9'],
+  ['Sand Blue', '#6074A1'], ['Dark Turquoise', '#008F9B'], ['Light Aqua', '#ADC3C0'], ['Dark Purple', '#3F3691'],
+  ['Lavender', '#E1D5ED'], ['Medium Lavender', '#AC78BA'], ['Dark Red', '#720E0F'], ['Coral', '#FF698F'],
+  ['Light Nougat', '#F6D7B3'], ['Medium Nougat', '#AA7D55'], ['Yellowish Green', '#DFEEA5']
+];
+
+const pickColors = (...names) => names.map(name => catalog.find(c => c[0] === name).slice());
+
 const presets = {
-  lego: [
-    ['Black', '#05131D'],
-    ['White', '#FFFFFF'],
-    ['Light Bluish Gray', '#A0A5A9'],
-    ['Dark Bluish Gray', '#6C6E68'],
-    ['Tan', '#E4CD9E'],
-    ['Dark Tan', '#958A73'],
-    ['Nougat', '#D09168'],
-    ['Reddish Brown', '#582A12'],
-    ['Dark Brown', '#352100'],
-    ['Bright Yellow', '#F2CD37'],
-    ['Bright Red', '#C91A09'],
-    ['Bright Blue', '#0055BF']
-  ],
-  legoArt: [
-    ['Black', '#05131D'],
-    ['Dark Bluish Gray', '#6C6E68'],
-    ['Light Bluish Gray', '#A0A5A9'],
-    ['White', '#FFFFFF'],
-    ['Dark Pink', '#C870A0'],
-    ['Bright Pink', '#F785B1'],
-    ['Tan', '#E4CD9E'],
-    ['Nougat', '#D09168'],
-    ['Bright Yellow', '#F2CD37']
-  ],
-  pop: [
-    ['Negro', '#17151B'],
-    ['Gris oscuro', '#565B60'],
-    ['Magenta', '#B51C71'],
-    ['Rosa', '#E75A9A'],
-    ['Rosa claro', '#F2B9D9'],
-    ['Amarillo', '#F8D631']
-  ],
-  natural: [
-    ['Negro', '#171717'],
-    ['Café oscuro', '#493027'],
-    ['Café', '#80543A'],
-    ['Canela', '#B47D50'],
-    ['Beige', '#D6B58B'],
-    ['Crema', '#F4E4C8'],
-    ['Blanco', '#FAFAFA']
-  ],
-  gray: [
-    ['Negro', '#151515'],
-    ['Gris oscuro', '#505050'],
-    ['Gris', '#888888'],
-    ['Gris claro', '#BDBDBD'],
-    ['Blanco', '#F5F5F5']
-  ]
+  lego: catalog.map(c => c.slice()),
+  legoArt: pickColors('Black','Dark Bluish Gray','Light Bluish Gray','White','Dark Pink','Bright Pink','Tan','Nougat','Yellow'),
+  set31197: pickColors('Black','White','Yellow','Bright Pink','Dark Pink','Magenta','Medium Azure','Dark Turquoise','Red'),
+  set31205: pickColors('Black','Dark Bluish Gray','Light Bluish Gray','White','Dark Blue','Blue','Yellow','Red'),
+  set31198: pickColors('Black','Dark Bluish Gray','Light Bluish Gray','White','Tan','Dark Tan','Nougat','Reddish Brown','Olive Green'),
+  pop: pickColors('Black','Dark Bluish Gray','Magenta','Dark Pink','Bright Pink','Yellow'),
+  natural: pickColors('Black','Dark Brown','Reddish Brown','Medium Nougat','Nougat','Light Nougat','Tan','White'),
+  gray: pickColors('Black','Dark Bluish Gray','Light Bluish Gray','White')
 };
 
-const catalog = [["Black", "#05131D"], ["White", "#FFFFFF"], ["Light Bluish Gray", "#A0A5A9"], ["Dark Bluish Gray", "#6C6E68"], ["Tan", "#E4CD9E"], ["Dark Tan", "#958A73"], ["Nougat", "#D09168"], ["Reddish Brown", "#582A12"], ["Dark Brown", "#352100"], ["Yellow", "#F2CD37"], ["Red", "#C91A09"], ["Blue", "#0055BF"], ["Bright Pink", "#E4ADC8"], ["Dark Pink", "#C870A0"], ["Magenta", "#923978"], ["Orange", "#FE8A18"], ["Dark Orange", "#A95500"], ["Bright Light Orange", "#F8BB3D"], ["Bright Light Yellow", "#FFF03A"], ["Green", "#237841"], ["Bright Green", "#4B9F4A"], ["Dark Green", "#184632"], ["Lime", "#BBE90B"], ["Olive Green", "#9B9A5A"], ["Sand Green", "#A0BCAC"], ["Dark Blue", "#0A3463"], ["Dark Azure", "#078BC9"], ["Medium Azure", "#36AEBF"], ["Medium Blue", "#5A93DB"], ["Bright Light Blue", "#9FC3E9"], ["Sand Blue", "#6074A1"], ["Dark Turquoise", "#008F9B"], ["Light Aqua", "#ADC3C0"], ["Dark Purple", "#3F3691"], ["Lavender", "#E1D5ED"], ["Medium Lavender", "#AC78BA"], ["Dark Red", "#720E0F"], ["Coral", "#FF698F"], ["Light Nougat", "#F6D7B3"], ["Medium Nougat", "#AA7D55"], ["Yellowish Green", "#DFEEA5"]];
-presets.lego = catalog.map(c=>c.slice());
-presets.legoArt = [0,3,2,1,14,13,12,9].map(i=>catalog[i].slice());
-presets.pop = [0,3,14,13,12,9].map(i=>catalog[i].slice());
-presets.natural = [0,8,7,39,6,38,4,1].map(i=>catalog[i].slice());
-presets.gray = [0,3,2,1].map(i=>catalog[i].slice());
 let colors = presets.lego.map(c => c.slice());
 let selected = 0;
+let editTool = 'paint';
 let N = 48;
 let rawCells = [];
 let edits = new Map();
@@ -230,6 +239,14 @@ let mapping = [];
 let source = document.createElement('canvas');
 source.width = source.height = 576;
 let sctx = source.getContext('2d');
+let frame = {zoom:1, px:0, py:0};
+let currentStroke = null;
+let undoStack = [];
+let redoStack = [];
+let activePaintPointer = null;
+let origPointers = new Map();
+let dragState = null;
+let pinchState = null;
 
 function drawDemo(){
   sctx.fillStyle = '#bd6689';
@@ -248,35 +265,28 @@ drawDemo();
 
 function rgb(h){ return [1,3,5].map(i => parseInt(h.slice(i,i+2),16)); }
 function lum(a){ return .2126*a[0] + .7152*a[1] + .0722*a[2]; }
-function clamp(v){ return Math.max(0, Math.min(255, v)); }
-
-function resetMapping(){
-  mapping = colors.map((_,i)=>i);
-}
+function clamp(v,min,max){ return Math.max(min, Math.min(max, v)); }
+function resetMapping(){ mapping = colors.map((_,i)=>i); }
+function clearHistory(){ undoStack = []; redoStack = []; updateEditUi(); }
+function updateZoomLabel(){ $('zoomLabel').textContent = frame.zoom.toFixed(2) + '×'; }
 
 function palette(){
   $('palette').innerHTML='';
-  $('paint').innerHTML='';
   colors.forEach((c,i)=>{
-    const d = document.createElement('div');
-    d.className = 'color';
-
-    const a = document.createElement('span'); a.className='dot'; a.style.cssText='width:24px;height:24px;border-radius:50%;flex:none;background:'+c[1];
-    const b = document.createElement('select');
-    catalog.forEach((opt,j)=>{const o=new Option(opt[0],j);o.selected=opt[0]===c[0];b.add(o)});
-    b.onchange=()=>{colors[i]=catalog[+b.value].slice();palette();compute()};
+    const d = document.createElement('div'); d.className='color';
+    const dot = document.createElement('span'); dot.className='dot'; dot.style.cssText='width:24px;height:24px;border-radius:50%;background:'+c[1];
+    const sel = document.createElement('select');
+    catalog.forEach((opt,j)=>{
+      const o = new Option(opt[0], j);
+      o.selected = opt[0] === c[0];
+      sel.add(o);
+    });
+    sel.onchange = ()=>{ colors[i] = catalog[+sel.value].slice(); clearHistory(); palette(); compute(); };
     const del = document.createElement('button');
-    del.textContent = '−';
+    del.textContent='−';
     del.disabled = colors.length < 3;
-    del.onclick = ()=>{
-      colors.splice(i,1);
-      selected = 0;
-      resetMapping();
-      palette();
-      compute();
-    };
-
-    d.append(a,b,del);
+    del.onclick = ()=>{ colors.splice(i,1); selected=0; resetMapping(); clearHistory(); palette(); compute(); };
+    d.append(dot, sel, del);
     $('palette').append(d);
   });
   paintPalette();
@@ -287,47 +297,32 @@ function paintPalette(){
   $('paint').innerHTML='';
   colors.forEach((c,i)=>{
     const b = document.createElement('button');
+    b.className = 'sw' + (i===selected ? ' sel' : '');
     b.style.background = c[1];
-    b.title = c[0];
-    b.className = i===selected ? 'sel' : '';
-    b.onclick = ()=>{ selected=i; paintPalette(); };
+    b.title = `${i+1}. ${c[0]}`;
+    b.onclick = ()=>{ selected=i; editTool='paint'; updateEditUi(); paintPalette(); };
     $('paint').append(b);
   });
 }
 
 function renderRemap(){
-  const wrap = $('remap');
-  wrap.innerHTML = '';
+  const wrap = $('remap'); wrap.innerHTML='';
   if(!colors.length) return;
-
   colors.forEach((c,i)=>{
-    if(!rawCells.includes(i))return;
-    const row = document.createElement('div');
-    row.className = 'remap-row';
-
-    const left = document.createElement('div');
-    left.className = 'badge';
-    const dot1 = document.createElement('i');
-    dot1.className = 'dot';
-    dot1.style.background = c[1];
-    const span1 = document.createElement('span');
-    span1.textContent = `${i+1}. ${c[0]}`;
-    left.append(dot1, span1);
-
-    const arrow = document.createElement('div');
-    arrow.className = 'arrow';
-    arrow.textContent = '→';
-
+    if(!rawCells.includes(i)) return;
+    const row = document.createElement('div'); row.className='remap-row';
+    const left = document.createElement('div'); left.className='badge';
+    const dot = document.createElement('i'); dot.className='dot'; dot.style.background = c[1];
+    const span = document.createElement('span'); span.textContent = `${i+1}. ${c[0]}`;
+    left.append(dot, span);
+    const arrow = document.createElement('div'); arrow.className='arrow'; arrow.textContent='→';
     const sel = document.createElement('select');
     colors.forEach((opt,j)=>{
-      const o = document.createElement('option');
-      o.value = j;
-      o.textContent = `${j+1}. ${opt[0]}`;
+      const o = new Option(`${j+1}. ${opt[0]}`, j);
       if(mapping[i] === j) o.selected = true;
-      sel.append(o);
+      sel.add(o);
     });
-    sel.onchange = ()=>{ mapping[i] = +sel.value; applyMapping(); renderRemap(); };
-
+    sel.onchange = ()=>{ mapping[i] = +sel.value; clearHistory(); applyMapping(); renderRemap(); };
     row.append(left, arrow, sel);
     wrap.append(row);
   });
@@ -336,22 +331,36 @@ function renderRemap(){
 function rotateMapping(step){
   if(!colors.length) return;
   mapping = mapping.map(v => (v + step + colors.length) % colors.length);
+  clearHistory();
   applyMapping();
   renderRemap();
 }
 
+function syncEditForIndex(idx){
+  if(cells[idx] === base[idx]) edits.delete(idx); else edits.set(idx, cells[idx]);
+}
+
+function applyMapping(){
+  cells = rawCells.map(v => mapping[v] ?? v);
+  base = cells.slice();
+  edits.forEach((v,i)=>{ if(i < cells.length && v < colors.length) cells[i] = v; });
+  draw();
+}
+
 function compute(){
   edits.clear();
+  clearHistory();
   N = +$('size').value;
   $('dim').textContent = N;
-
   const o = $('original').getContext('2d');
   const w = source.width || 576;
   const h = source.height || 576;
-  const z = +$('zoom').value;
-  const s = Math.min(w,h)/z;
-  const x = (w-s) * ( +$('px').value + 1 ) / 2;
-  const y = (h-s) * ( +$('py').value + 1 ) / 2;
+  const z = frame.zoom;
+  const s = Math.min(w,h) / z;
+  const maxX = Math.max(0, w - s);
+  const maxY = Math.max(0, h - s);
+  const x = maxX ? maxX * (frame.px + 1) / 2 : 0;
+  const y = maxY ? maxY * (frame.py + 1) / 2 : 0;
 
   o.fillStyle = '#fff';
   o.fillRect(0,0,576,576);
@@ -371,18 +380,17 @@ function compute(){
 
   rawCells = [];
   for(let j=0;j<N*N;j++){
-    const yy = Math.floor(j/N);
-    const xx = j % N;
+    const yy = Math.floor(j/N), xx = j%N;
     const shift = dither ? (((xx+yy)%2) ? 12 : -12) : 0;
-    const a = [0,1,2].map(k => clamp((data[j*4+k]-128)*f + 128 + b + shift));
-
+    const a = [0,1,2].map(k => clamp((data[j*4+k]-128)*f + 128 + b + shift, 0, 255));
     if(useTone){
-      const sorted=p.map((v,i)=>i).sort((i,j)=>lum(p[i])-lum(p[j])); rawCells.push(sorted[Math.min(p.length-1, Math.floor(lum(a)*p.length/256))]);
+      const sorted = p.map((v,i)=>i).sort((i,j)=>lum(p[i]) - lum(p[j]));
+      rawCells.push(sorted[Math.min(p.length-1, Math.floor(lum(a)*p.length/256))]);
     } else {
       let best = Infinity, idx = 0;
       p.forEach((v,k)=>{
         const d = .3*(a[0]-v[0])**2 + .59*(a[1]-v[1])**2 + .11*(a[2]-v[2])**2;
-        if(d < best){ best=d; idx=k; }
+        if(d < best){ best = d; idx = k; }
       });
       rawCells.push(idx);
     }
@@ -391,23 +399,15 @@ function compute(){
   if(mapping.length !== colors.length) resetMapping();
   applyMapping();
   renderRemap();
-}
-
-function applyMapping(){
-  cells = rawCells.map(v => mapping[v] ?? v);
-  base = cells.slice();
-  edits.forEach((v,i)=>{if(i<cells.length&&v<colors.length)cells[i]=v});
-  draw();
+  updateZoomLabel();
 }
 
 function draw(){
   const c = $('out');
   const g = c.getContext('2d');
   const s = c.width / N;
-
   g.fillStyle = '#171717';
   g.fillRect(0,0,c.width,c.height);
-
   cells.forEach((v,j)=>{
     const x = (j%N + .5) * s;
     const y = (Math.floor(j/N) + .5) * s;
@@ -416,10 +416,8 @@ function draw(){
     g.arc(x,y,s*.465,0,Math.PI*2);
     g.fill();
   });
-
   if($('grid').checked){
-    g.strokeStyle = '#fff';
-    g.lineWidth = 1;
+    g.strokeStyle = '#fff'; g.lineWidth = 1;
     for(let i=16;i<N;i+=16){
       g.beginPath();
       g.moveTo(i*s,0); g.lineTo(i*s,576);
@@ -427,76 +425,184 @@ function draw(){
       g.stroke();
     }
   }
-
-  const counts = colors.map(()=>0);
-  cells.forEach(v => counts[v]++);
+  const counts = colors.map(()=>0); cells.forEach(v=>counts[v]++);
   $('count').textContent = `${N} × ${N} · ${N*N} piezas`;
-
-  const tb = $('counts');
-  tb.innerHTML = '';
+  const tb = $('counts'); tb.innerHTML='';
   colors.forEach((v,i)=>{
     const tr = tb.insertRow();
     const a = tr.insertCell();
-    const dot = document.createElement('i');
-    dot.className = 'dot';
-    dot.style.background = v[1];
+    const dot = document.createElement('i'); dot.className='dot'; dot.style.background = v[1];
     a.append(dot, document.createTextNode(`${i+1}. ${v[0]}`));
     tr.insertCell().textContent = counts[i];
   });
+  $('mini').getContext('2d').drawImage(c,0,0,192,192);
+  if(!$('instructions').hidden) drawBlocks();
+  paintPalette();
+  updateEditUi();
+}
 
-  const mini=$('mini').getContext('2d');mini.drawImage(c,0,0,192,192);
-  if($('instructions').hidden)return;
-  const blocks = $('blocks');
-  blocks.innerHTML = '';
+function drawBlocks(){
+  const blocks = $('blocks'); blocks.innerHTML='';
   for(let y=0;y<N;y+=16){
     for(let x=0;x<N;x+=16){
-      const box = document.createElement('div');
-      box.style.cssText = 'display:inline-block;margin:8px;break-inside:avoid';
-      const label = document.createElement('p');
-      label.textContent = `Bloque ${Math.floor(y/16)+1}–${Math.floor(x/16)+1}`;
-      box.append(label);
-
+      const box = document.createElement('div'); box.style.cssText='display:inline-block;margin:8px;break-inside:avoid';
+      const label = document.createElement('p'); label.textContent = `Bloque ${Math.floor(y/16)+1}–${Math.floor(x/16)+1}`; box.append(label);
       const cv = document.createElement('canvas');
       const ww = Math.min(16, N-x), hh = Math.min(16, N-y);
-      cv.width = ww*22;
-      cv.height = hh*22;
-      cv.style.width = 'min(100%,352px)';
-      const q = cv.getContext('2d');
-      q.font = '11px sans-serif';
-      q.textAlign = 'center';
-      q.textBaseline = 'middle';
-
-      for(let r=0;r<hh;r++){
-        for(let k=0;k<ww;k++){
-          const v = cells[(y+r)*N + x+k];
-          q.fillStyle = colors[v][1];
-          q.fillRect(k*22,r*22,22,22);
-          q.strokeStyle = '#888';
-          q.strokeRect(k*22,r*22,22,22);
-          q.fillStyle = lum(rgb(colors[v][1])) > 140 ? '#111' : '#fff';
-          q.fillText(v+1, k*22+11, r*22+11);
-        }
+      cv.width = ww*22; cv.height = hh*22; cv.style.width='min(100%,352px)';
+      const q = cv.getContext('2d'); q.font='11px sans-serif'; q.textAlign='center'; q.textBaseline='middle';
+      for(let r=0;r<hh;r++) for(let k=0;k<ww;k++){
+        const v = cells[(y+r)*N + x+k];
+        q.fillStyle = colors[v][1]; q.fillRect(k*22,r*22,22,22);
+        q.strokeStyle = '#888'; q.strokeRect(k*22,r*22,22,22);
+        q.fillStyle = lum(rgb(colors[v][1])) > 140 ? '#111' : '#fff';
+        q.fillText(v+1, k*22+11, r*22+11);
       }
-      box.append(cv);
-      blocks.append(box);
+      box.append(cv); blocks.append(box);
     }
   }
-  paintPalette();
 }
+
+function updateEditUi(){
+  $('toolPaint').classList.toggle('active', editTool === 'paint');
+  $('toolPick').classList.toggle('active', editTool === 'pick');
+  $('stepUndo').disabled = !undoStack.length;
+  $('stepRedo').disabled = !redoStack.length;
+  if(editTool === 'pick') $('editStatus').textContent = 'Modo selector de color activo. Toca un punto del mosaico para tomar su color y volver automáticamente a pintar.';
+  else $('editStatus').textContent = `Modo pintar activo. Color seleccionado: ${selected+1}. ${colors[selected]?.[0] || ''}.`;
+}
+
+function getCellFromEvent(e){
+  const r = $('out').getBoundingClientRect();
+  const x = Math.floor((e.clientX-r.left)/r.width * N);
+  const y = Math.floor((e.clientY-r.top)/r.height * N);
+  if(x<0 || x>=N || y<0 || y>=N) return -1;
+  return y*N + x;
+}
+
+function beginStroke(){ currentStroke = new Map(); }
+function finalizeStroke(){
+  if(!currentStroke) return;
+  const stroke = [];
+  currentStroke.forEach((from, idx)=>{
+    const to = cells[idx];
+    if(from !== to) stroke.push({idx, from, to});
+  });
+  if(stroke.length){ undoStack.push(stroke); redoStack = []; }
+  currentStroke = null; updateEditUi();
+}
+
+function paintIndex(idx){
+  if(idx < 0) return;
+  if(cells[idx] === selected) return;
+  if(currentStroke && !currentStroke.has(idx)) currentStroke.set(idx, cells[idx]);
+  cells[idx] = selected;
+  syncEditForIndex(idx);
+  draw();
+}
+
+function undoStep(){
+  const stroke = undoStack.pop();
+  if(!stroke) return;
+  for(let i=stroke.length-1;i>=0;i--){
+    const change = stroke[i];
+    cells[change.idx] = change.from;
+    syncEditForIndex(change.idx);
+  }
+  redoStack.push(stroke);
+  draw();
+}
+
+function redoStep(){
+  const stroke = redoStack.pop();
+  if(!stroke) return;
+  for(const change of stroke){
+    cells[change.idx] = change.to;
+    syncEditForIndex(change.idx);
+  }
+  undoStack.push(stroke);
+  draw();
+}
+
+function resetFraming(){ frame = {zoom:1, px:0, py:0}; compute(); }
+
+function panFrame(dx,dy){
+  const w = source.width || 576, h = source.height || 576;
+  const s = Math.min(w,h) / frame.zoom;
+  const maxX = Math.max(0, w - s), maxY = Math.max(0, h - s);
+  if(maxX > 0){
+    let cropX = maxX * (frame.px + 1) / 2;
+    cropX = clamp(cropX - dx * s / 576, 0, maxX);
+    frame.px = maxX ? (2*cropX/maxX) - 1 : 0;
+  } else frame.px = 0;
+  if(maxY > 0){
+    let cropY = maxY * (frame.py + 1) / 2;
+    cropY = clamp(cropY - dy * s / 576, 0, maxY);
+    frame.py = maxY ? (2*cropY/maxY) - 1 : 0;
+  } else frame.py = 0;
+}
+
+function zoomFrame(factor){
+  const next = clamp(frame.zoom * factor, 1, 4);
+  if(next === frame.zoom) return;
+  frame.zoom = next;
+  compute();
+}
+
+function dist(a,b){ return Math.hypot(a.x - b.x, a.y - b.y); }
+
+$('original').addEventListener('pointerdown', e=>{
+  origPointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
+  $('original').setPointerCapture(e.pointerId);
+  if(origPointers.size === 1){
+    dragState = {pointerId:e.pointerId, lastX:e.clientX, lastY:e.clientY};
+    pinchState = null;
+  } else if(origPointers.size === 2){
+    const vals = [...origPointers.values()];
+    pinchState = {startDist: dist(vals[0], vals[1]), startZoom: frame.zoom};
+    dragState = null;
+  }
+});
+
+$('original').addEventListener('pointermove', e=>{
+  if(!origPointers.has(e.pointerId)) return;
+  origPointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
+  if(origPointers.size === 2 && pinchState){
+    const vals = [...origPointers.values()];
+    const newDist = dist(vals[0], vals[1]);
+    frame.zoom = clamp(pinchState.startZoom * (newDist / pinchState.startDist || 1), 1, 4);
+    compute();
+    return;
+  }
+  if(origPointers.size === 1 && dragState && dragState.pointerId === e.pointerId){
+    const dx = e.clientX - dragState.lastX, dy = e.clientY - dragState.lastY;
+    dragState.lastX = e.clientX; dragState.lastY = e.clientY;
+    panFrame(dx, dy);
+    compute();
+  }
+});
+
+function endOriginalPointer(e){
+  origPointers.delete(e.pointerId);
+  if(dragState && dragState.pointerId === e.pointerId) dragState = null;
+  if(origPointers.size < 2) pinchState = null;
+  if(origPointers.size === 1){
+    const [pointerId, p] = [...origPointers.entries()][0];
+    dragState = {pointerId, lastX:p.x, lastY:p.y};
+  }
+}
+$('original').addEventListener('pointerup', endOriginalPointer);
+$('original').addEventListener('pointercancel', endOriginalPointer);
+$('original').addEventListener('wheel', e=>{ e.preventDefault(); zoomFrame(Math.exp(-e.deltaY * 0.0015)); }, {passive:false});
 
 let loadToken = 0;
 function loadPhoto(){
   const f = $('file').files[0];
   if(!f){ $('loadStatus').textContent = 'Primero selecciona una fotografía.'; return; }
-
   const token = ++loadToken;
   $('loadStatus').textContent = 'Procesando fotografía…';
-
   const reader = new FileReader();
-  const fail = ()=>{
-    if(token === loadToken) $('loadStatus').textContent = 'No se pudo leer la foto. Intenta con una captura de pantalla o una imagen JPG/PNG.';
-  };
-
+  const fail = ()=>{ if(token === loadToken) $('loadStatus').textContent = 'No se pudo leer la foto. Intenta con una captura de pantalla o una imagen JPG/PNG.'; };
   reader.onerror = fail;
   reader.onload = ()=>{
     const im = new Image();
@@ -505,7 +611,7 @@ function loadPhoto(){
       if(token !== loadToken) return;
       try{
         source = im;
-        compute();
+        resetFraming();
         $('status').textContent = f.name;
         $('loadStatus').textContent = 'Fotografía procesada correctamente.';
         $('previewSection').scrollIntoView({behavior:'smooth', block:'start'});
@@ -520,42 +626,54 @@ $('file').onchange = loadPhoto;
 $('process').onclick = loadPhoto;
 $('preset').onchange = ()=>{
   colors = presets[$('preset').value].map(c=>c.slice());
-  $('mode').value = ['lego','legoArt','natural'].includes($('preset').value) ? 'near' : 'tone';
-  selected = 0;
-  resetMapping();
-  palette();
-  compute();
+  $('mode').value = ['lego','legoArt','set31197','set31205','set31198','natural'].includes($('preset').value) ? 'near' : 'tone';
+  selected = 0; editTool='paint'; resetMapping(); clearHistory(); palette(); compute();
 };
 $('add').onclick = ()=>{
-  const next=catalog.find(c=>!colors.some(v=>v[0]===c[0])); if(!next)return;
-  colors.push(next.slice());
-  resetMapping();
-  palette();
-  compute();
+  const next = catalog.find(c => !colors.some(v => v[0] === c[0]));
+  if(!next) return;
+  colors.push(next.slice()); resetMapping(); clearHistory(); palette(); compute();
 };
-['size','zoom','px','py','bright','contrast','dither','mode'].forEach(id => $(id).oninput = compute);
+['size','bright','contrast','dither','mode'].forEach(id => $(id).oninput = compute);
 $('grid').onchange = draw;
-$('reset').onclick = ()=>{
-  for(const [k,v] of Object.entries({zoom:1,px:0,py:0,bright:0,contrast:15})) $(k).value = v;
-  $('dither').checked = false;
-  compute();
-};
-$('undo').onclick = ()=>{ edits.clear(); cells = base.slice(); draw(); };
+$('reset').onclick = ()=>{ $('bright').value=0; $('contrast').value=15; $('dither').checked=false; compute(); };
+$('resetFrame').onclick = resetFraming;
 $('rotatePrev').onclick = ()=> rotateMapping(-1);
 $('rotateNext').onclick = ()=> rotateMapping(1);
-$('resetMap').onclick = ()=>{ resetMapping(); applyMapping(); renderRemap(); };
+$('resetMap').onclick = ()=>{ resetMapping(); clearHistory(); applyMapping(); renderRemap(); };
+$('clearEdits').onclick = ()=>{ edits.clear(); clearHistory(); cells = base.slice(); draw(); };
+$('stepUndo').onclick = undoStep;
+$('stepRedo').onclick = redoStep;
+$('toolPaint').onclick = ()=>{ editTool='paint'; updateEditUi(); };
+$('toolPick').onclick = ()=>{ editTool='pick'; updateEditUi(); };
 
-function brush(e){
-  const r = $('out').getBoundingClientRect();
-  const x = Math.floor((e.clientX-r.left)/r.width*N);
-  const y = Math.floor((e.clientY-r.top)/r.height*N);
-  if(x>=0 && x<N && y>=0 && y<N && cells[y*N+x] !== selected){
-    cells[y*N+x] = selected; edits.set(y*N+x,selected);
-    draw();
+$('out').addEventListener('pointerdown', e=>{
+  if(!document.body.classList.contains('editing')) return;
+  const idx = getCellFromEvent(e);
+  if(idx < 0) return;
+  if(editTool === 'pick'){
+    selected = cells[idx];
+    editTool = 'paint';
+    paintPalette();
+    updateEditUi();
+    return;
   }
+  activePaintPointer = e.pointerId;
+  $('out').setPointerCapture(e.pointerId);
+  beginStroke();
+  paintIndex(idx);
+});
+$('out').addEventListener('pointermove', e=>{
+  if(!document.body.classList.contains('editing')) return;
+  if(activePaintPointer !== e.pointerId) return;
+  if(!(e.buttons || e.pressure > 0)) return;
+  paintIndex(getCellFromEvent(e));
+});
+function endPaintPointer(e){
+  if(activePaintPointer === e.pointerId){ finalizeStroke(); activePaintPointer = null; }
 }
-$('out').onpointerdown = e=>{ if(!document.body.classList.contains('editing'))return; $('out').setPointerCapture(e.pointerId); brush(e); };
-$('out').onpointermove = e=>{ if(e.buttons && document.body.classList.contains('editing')) brush(e); };
+$('out').addEventListener('pointerup', endPaintPointer);
+$('out').addEventListener('pointercancel', endPaintPointer);
 
 function dl(blob,name){
   const a=document.createElement('a'), u=URL.createObjectURL(blob);
@@ -568,17 +686,91 @@ $('csv').onclick = ()=>{
   cells.forEach((v,i)=>rows.push(`${Math.floor(i/N)+1},${i%N+1},"${colors[v][0].replaceAll('"','""')}",${colors[v][1]}`));
   dl(new Blob(['\ufeff'+rows.join('\n')], {type:'text/csv;charset=utf-8'}), 'patron.csv');
 };
-$('patternToggle').onclick=()=>{const el=$('instructions');el.hidden=!el.hidden;$('patternToggle').textContent=el.hidden?'Mostrar patrón de construcción':'Ocultar patrón de construcción';if(!el.hidden){draw();el.scrollIntoView({behavior:'smooth'})}};
-$('print').onclick=()=>{const was=$('instructions').hidden;$('instructions').hidden=false;draw();window.print();$('instructions').hidden=was};
-$('editToggle').onclick=()=>{const active=document.body.classList.toggle('editing');$('paintPanel').hidden=!active;$('editZoom').hidden=!active;$('editToggle').textContent=active?'Salir del retoque':'Retoque manual';if(!active){$('out').style.width='';$('out').style.maxWidth='';$('out').parentElement.style.overflow='';$('editZoom').textContent='Ampliar mosaico'}};
-$('editZoom').onclick=()=>{const big=$('out').style.width==='180%';$('out').style.width=big?'':'180%';$('out').style.maxWidth=big?'':'none';$('out').parentElement.style.overflow=big?'':'auto';$('editZoom').textContent=big?'Ampliar mosaico':'Reducir mosaico'};
-$('saveProject').onclick=()=>{try{const cv=document.createElement('canvas');const scale=Math.min(1,1800/Math.max(source.width,source.height));cv.width=Math.max(1,Math.round(source.width*scale));cv.height=Math.max(1,Math.round(source.height*scale));cv.getContext('2d').drawImage(source,0,0,cv.width,cv.height);const settings={};['size','zoom','px','py','bright','contrast','mode','preset','dither','grid'].forEach(k=>settings[k]=$(k).type==='checkbox'?$(k).checked:$(k).value);const name=$('projectName').value.trim()||'mosaico';dl(new Blob([JSON.stringify({version:1,name,photo:cv.toDataURL('image/png'),settings,colors,mapping,rawCells,edits:[...edits]})],{type:'application/json'}),name+'.json');$('projectStatus').textContent='Proyecto exportado.'}catch(e){$('projectStatus').textContent='No se pudo guardar el proyecto.'}};
-$('openProject').onclick=()=>$('projectFile').click();
-$('projectFile').onchange=async()=>{try{const f=$('projectFile').files[0];if(!f)return;const p=JSON.parse(await f.text());const n=+p.settings.size;if(p.version!==1||![16,32,48,64,96].includes(n)||!Array.isArray(p.colors)||p.colors.length<2||p.colors.length>100||!p.colors.every(c=>Array.isArray(c)&&typeof c[0]==='string'&&/^#[0-9a-f]{6}$/i.test(c[1]))||!Array.isArray(p.mapping)||p.mapping.length!==p.colors.length||!p.mapping.every(v=>Number.isInteger(v)&&v>=0&&v<p.colors.length)||!Array.isArray(p.rawCells)||p.rawCells.length!==n*n||!p.rawCells.every(v=>Number.isInteger(v)&&v>=0&&v<p.colors.length)||!/^data:image\/(png|jpeg);base64,/.test(p.photo))throw Error();const im=new Image();await new Promise((resolve,reject)=>{im.onload=resolve;im.onerror=reject;im.src=p.photo});source=im;colors=p.colors;mapping=p.mapping;selected=0;for(const k of ['size','zoom','px','py','bright','contrast','mode','preset','dither','grid']){if($(k).type==='checkbox')$(k).checked=!!p.settings[k];else $(k).value=p.settings[k]}palette();compute();rawCells=p.rawCells;edits=new Map((p.edits||[]).filter(a=>Array.isArray(a)&&Number.isInteger(a[0])&&a[0]>=0&&a[0]<n*n&&Number.isInteger(a[1])&&a[1]>=0&&a[1]<colors.length));applyMapping();$('projectName').value=p.name||'';$('projectStatus').textContent='Proyecto restaurado.';$('status').textContent=p.name||'Proyecto restaurado';$('previewSection').scrollIntoView({behavior:'smooth'})}catch(e){$('projectStatus').textContent='Archivo de proyecto inválido o incompatible.'}finally{$('projectFile').value=''}};
+$('patternToggle').onclick = ()=>{
+  const el = $('instructions'); el.hidden = !el.hidden;
+  $('patternToggle').textContent = el.hidden ? 'Mostrar patrón de construcción' : 'Ocultar patrón de construcción';
+  if(!el.hidden){ draw(); el.scrollIntoView({behavior:'smooth'}); }
+};
+$('print').onclick = ()=>{
+  const was = $('instructions').hidden;
+  $('instructions').hidden = false; draw(); window.print(); $('instructions').hidden = was;
+};
+$('editToggle').onclick = ()=>{
+  const active = document.body.classList.toggle('editing');
+  $('paintPanel').hidden = !active;
+  $('editZoom').hidden = !active;
+  $('editToggle').textContent = active ? 'Salir del retoque' : 'Retoque manual';
+  if(!active){
+    $('out').style.width=''; $('out').style.maxWidth=''; $('out').parentElement.style.overflow='';
+    $('editZoom').textContent='Ampliar mosaico';
+  }
+};
+$('editZoom').onclick = ()=>{
+  const big = $('out').style.width === '180%';
+  $('out').style.width = big ? '' : '180%';
+  $('out').style.maxWidth = big ? '' : 'none';
+  $('out').parentElement.style.overflow = big ? '' : 'auto';
+  $('editZoom').textContent = big ? 'Ampliar mosaico' : 'Reducir mosaico';
+};
+$('saveProject').onclick = ()=>{
+  try{
+    const cv=document.createElement('canvas');
+    const scale=Math.min(1,1800/Math.max(source.width,source.height));
+    cv.width=Math.max(1,Math.round(source.width*scale));
+    cv.height=Math.max(1,Math.round(source.height*scale));
+    cv.getContext('2d').drawImage(source,0,0,cv.width,cv.height);
+    const settings = {
+      size:$('size').value, zoom:frame.zoom, px:frame.px, py:frame.py,
+      bright:$('bright').value, contrast:$('contrast').value, mode:$('mode').value,
+      preset:$('preset').value, dither:$('dither').checked, grid:$('grid').checked
+    };
+    const name = $('projectName').value.trim() || 'mosaico';
+    dl(new Blob([JSON.stringify({version:2,name,photo:cv.toDataURL('image/png'),settings,colors,mapping,rawCells,edits:[...edits]})], {type:'application/json'}), name + '.json');
+    $('projectStatus').textContent = 'Proyecto exportado.';
+  }catch(e){ $('projectStatus').textContent = 'No se pudo guardar el proyecto.'; }
+};
+$('openProject').onclick = ()=> $('projectFile').click();
+$('projectFile').onchange = async ()=>{
+  try{
+    const f = $('projectFile').files[0]; if(!f) return;
+    const p = JSON.parse(await f.text());
+    const n = +p.settings.size;
+    if(![1,2].includes(p.version) || ![16,32,48,64,96].includes(n) || !Array.isArray(p.colors) || p.colors.length < 2 || p.colors.length > 100 || !p.colors.every(c=>Array.isArray(c)&&typeof c[0]==='string'&&/^#[0-9a-f]{6}$/i.test(c[1])) || !Array.isArray(p.mapping) || p.mapping.length !== p.colors.length || !p.mapping.every(v=>Number.isInteger(v)&&v>=0&&v<p.colors.length) || !Array.isArray(p.rawCells) || p.rawCells.length !== n*n || !p.rawCells.every(v=>Number.isInteger(v)&&v>=0&&v<p.colors.length) || !/^data:image\/(png|jpeg);base64,/.test(p.photo)) throw Error();
+    const im = new Image();
+    await new Promise((resolve,reject)=>{ im.onload=resolve; im.onerror=reject; im.src = p.photo; });
+    source = im;
+    colors = p.colors;
+    mapping = p.mapping;
+    selected = 0;
+    editTool='paint';
+    $('size').value = p.settings.size;
+    $('bright').value = p.settings.bright;
+    $('contrast').value = p.settings.contrast;
+    $('mode').value = p.settings.mode;
+    $('preset').value = p.settings.preset;
+    $('dither').checked = !!p.settings.dither;
+    $('grid').checked = !!p.settings.grid;
+    frame.zoom = +p.settings.zoom || 1;
+    frame.px = +p.settings.px || 0;
+    frame.py = +p.settings.py || 0;
+    palette();
+    compute();
+    rawCells = p.rawCells;
+    edits = new Map((p.edits||[]).filter(a=>Array.isArray(a)&&Number.isInteger(a[0])&&a[0]>=0&&a[0]<n*n&&Number.isInteger(a[1])&&a[1]>=0&&a[1]<colors.length));
+    applyMapping();
+    $('projectName').value = p.name || '';
+    $('projectStatus').textContent = 'Proyecto restaurado.';
+    $('status').textContent = p.name || 'Proyecto restaurado';
+    $('previewSection').scrollIntoView({behavior:'smooth'});
+  }catch(e){
+    $('projectStatus').textContent = 'Archivo de proyecto inválido o incompatible.';
+  }finally{ $('projectFile').value=''; }
+};
 
 resetMapping();
 palette();
 compute();
+updateEditUi();
 </script>
 </body>
 </html>
