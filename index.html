@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Estudio de mosaicos LEGO</title>
+<title>Estudio de mosaicos LEGO v1.5</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f4f3ef;color:#252525;font:15px system-ui,sans-serif}
@@ -59,6 +59,8 @@ body.editing #previewSection .preview canvas{max-height:none;object-fit:contain;
 body.editing #previewSection .preview>div{min-width:0}
 @media(max-width:640px){body.editing #previewSection .preview{grid-template-columns:1fr}}
 @media print{header,aside,.actions,#originalWrap,.muted,.small-actions,.notice,#liveMini,.editTools,#patternToggle,#projects{display:none!important}main,.preview{display:block}section{border:0}canvas{max-width:16cm;margin:auto}#instructions{display:block!important}#previewSection{position:static!important}}
+
+aside section{padding:0;overflow:hidden}aside details>summary{cursor:pointer;list-style:none;padding:16px 18px;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:space-between;gap:8px}aside summary::-webkit-details-marker{display:none}aside summary::after{content:'▾';color:#666}aside details:not([open])>summary::after{content:'▸'}aside .sectionBody{padding:0 18px 18px}.colorChoice{display:flex;align-items:center;gap:8px;text-align:left;min-width:0;width:100%;flex:1}.colorChoice span:last-child{overflow:hidden;text-overflow:ellipsis}.swatch{width:24px;height:24px;border-radius:50%;border:1px solid #888;flex:none}#colorDialog{border:1px solid #bbb;border-radius:14px;padding:16px;width:min(92vw,480px);max-height:80vh;overflow:auto;color:#252525;background:white}#colorDialog::backdrop{background:#0008}#colorOptions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}#colorOptions button{display:flex;align-items:center;gap:8px;text-align:left;min-width:0;font-size:14px}#colorOptions button[aria-pressed=true]{outline:2px solid #3565a5}#paint button.sw{width:auto;height:auto;min-height:42px;display:flex;align-items:center;gap:6px;border-radius:7px;padding:6px 8px;text-align:left;font-size:12px;background:white}.remap-row .colorChoice{min-width:0}.dialogHead{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:-16px;background:white;padding:8px 0;z-index:2}@media(max-width:390px){#colorOptions{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -69,17 +71,15 @@ body.editing #previewSection .preview>div{min-width:0}
 <div id="liveMini"><canvas id="mini" width="192" height="192"></canvas><div><b>Vista previa en vivo</b><br><button onclick="document.getElementById('previewSection').scrollIntoView({behavior:'smooth'})">Ver grande</button></div></div>
 <main>
   <aside>
-    <section>
-      <h2>1. Fotografía</h2>
+    <section><details open><summary>1. Fotografía</summary><div class="sectionBody">
       <input id="file" type="file" accept="image/*">
       <p id="loadStatus" role="status" class="muted">Selecciona una foto JPG o PNG.</p>
       <button class="primary" id="process" style="width:100%;margin:8px 0">Procesar y ver mosaico</button>
       <label>Resolución</label>
       <select id="size"><option>16</option><option>32</option><option selected>48</option><option>64</option><option>96</option></select> × <span id="dim">48</span>
-    </section>
+    </div></details></section>
 
-    <section>
-      <h2>2. Encuadre y ajustes</h2>
+    <section><details open><summary>2. Encuadre y ajustes</summary><div class="sectionBody">
       <p class="muted">El encuadre ahora se hace directamente sobre la imagen de referencia: arrastra para mover. En computadora usa la rueda del mouse para zoom; en móvil intenta pellizcar.</p>
       <div class="small-actions">
         <button id="resetFrame">Restablecer encuadre</button>
@@ -92,10 +92,9 @@ body.editing #previewSection .preview>div{min-width:0}
       <label><input id="dither" type="checkbox"> Tramado para conservar detalles</label>
       <label><input id="grid" type="checkbox"> Marcar bloques de 16 × 16</label>
       <button id="reset">Restablecer ajustes</button>
-    </section>
+    </div></details></section>
 
-    <section>
-      <h2>3. Colores y asignación</h2>
+    <section><details open><summary>3. Colores y asignación</summary><div class="sectionBody">
       <select id="preset">
         <option value="lego" selected>LEGO · piezas redondas 1×1</option>
         <option value="legoArt">LEGO Art / retrato</option>
@@ -123,10 +122,9 @@ body.editing #previewSection .preview>div{min-width:0}
       </div>
       <div id="remap" class="remap-list" style="margin-top:12px"></div>
       <p class="muted">Los retoques manuales se mantienen por encima de la reasignación, salvo que recalcules la foto o cambies el encuadre.</p>
-    </section>
+    </div></details></section>
 
-    <section id="projects">
-      <h2>4. Proyectos</h2>
+    <section id="projects"><details open><summary>4. Proyectos</summary><div class="sectionBody">
       <input id="projectName" type="text" placeholder="Nombre del proyecto" style="width:100%">
       <div class="small-actions">
         <button id="saveProject">Guardar archivo</button>
@@ -134,7 +132,7 @@ body.editing #previewSection .preview>div{min-width:0}
         <input id="projectFile" type="file" accept=".json,application/json" hidden>
       </div>
       <p class="muted" id="projectStatus">Guarda la foto, encuadre, ajustes, colores y retoques en un archivo JSON.</p>
-    </section>
+    </div></details></section>
   </aside>
 
   <article>
@@ -198,7 +196,7 @@ body.editing #previewSection .preview>div{min-width:0}
   </article>
 </main>
 
-<script>
+<dialog id="colorDialog" aria-labelledby="colorTitle"><div class="dialogHead"><b id="colorTitle">Seleccionar color</b><button id="closeColors" type="button">Cerrar ×</button></div><div id="colorOptions"></div></dialog><script>
 const $ = id => document.getElementById(id);
 
 const catalog = [
@@ -270,23 +268,21 @@ function resetMapping(){ mapping = colors.map((_,i)=>i); }
 function clearHistory(){ undoStack = []; redoStack = []; updateEditUi(); }
 function updateZoomLabel(){ $('zoomLabel').textContent = frame.zoom.toFixed(2) + '×'; }
 
+function ordered(list){return list.map((c,i)=>({c,i})).sort((a,b)=>a.c[0].localeCompare(b.c[0],'en',{sensitivity:'base'})||a.i-b.i)}
+function swatch(c){const dot=document.createElement('span');dot.className='swatch';dot.style.background=c[1];return dot}
+function colorButton(c, label, fn){const b=document.createElement('button');b.type='button';b.className='colorChoice';const text=document.createElement('span');text.textContent=label;b.append(swatch(c),text);b.onclick=fn;return b}
+function chooseColor(list, current, callback){const wrap=$('colorOptions');wrap.replaceChildren();ordered(list).forEach(({c,i})=>{const b=colorButton(c,c[0],()=>{$('colorDialog').close();callback(i)});b.setAttribute('aria-pressed',String(i===current));wrap.append(b)});$('colorDialog').showModal()}
+$('closeColors').onclick=()=>$('colorDialog').close();
 function palette(){
   $('palette').innerHTML='';
-  colors.forEach((c,i)=>{
+  ordered(colors).forEach(({c,i})=>{
     const d = document.createElement('div'); d.className='color';
-    const dot = document.createElement('span'); dot.className='dot'; dot.style.cssText='width:24px;height:24px;border-radius:50%;background:'+c[1];
-    const sel = document.createElement('select');
-    catalog.forEach((opt,j)=>{
-      const o = new Option(opt[0], j);
-      o.selected = opt[0] === c[0];
-      sel.add(o);
-    });
-    sel.onchange = ()=>{ colors[i] = catalog[+sel.value].slice(); clearHistory(); palette(); compute(); };
+    const sel=colorButton(c,c[0],()=>chooseColor(catalog,catalog.findIndex(opt=>opt[0]===c[0]),j=>{colors[i]=catalog[j].slice();clearHistory();palette();compute()}));
     const del = document.createElement('button');
     del.textContent='−';
     del.disabled = colors.length < 3;
     del.onclick = ()=>{ colors.splice(i,1); selected=0; resetMapping(); clearHistory(); palette(); compute(); };
-    d.append(dot, sel, del);
+    d.append(sel, del);
     $('palette').append(d);
   });
   paintPalette();
@@ -295,10 +291,10 @@ function palette(){
 
 function paintPalette(){
   $('paint').innerHTML='';
-  colors.forEach((c,i)=>{
+  ordered(colors).forEach(({c,i})=>{
     const b = document.createElement('button');
     b.className = 'sw' + (i===selected ? ' sel' : '');
-    b.style.background = c[1];
+    b.append(swatch(c),document.createTextNode(c[0]));
     b.title = `${i+1}. ${c[0]}`;
     b.onclick = ()=>{ selected=i; editTool='paint'; updateEditUi(); paintPalette(); };
     $('paint').append(b);
@@ -308,7 +304,7 @@ function paintPalette(){
 function renderRemap(){
   const wrap = $('remap'); wrap.innerHTML='';
   if(!colors.length) return;
-  colors.forEach((c,i)=>{
+  ordered(colors).forEach(({c,i})=>{
     if(!rawCells.includes(i)) return;
     const row = document.createElement('div'); row.className='remap-row';
     const left = document.createElement('div'); left.className='badge';
@@ -316,13 +312,8 @@ function renderRemap(){
     const span = document.createElement('span'); span.textContent = `${i+1}. ${c[0]}`;
     left.append(dot, span);
     const arrow = document.createElement('div'); arrow.className='arrow'; arrow.textContent='→';
-    const sel = document.createElement('select');
-    colors.forEach((opt,j)=>{
-      const o = new Option(`${j+1}. ${opt[0]}`, j);
-      if(mapping[i] === j) o.selected = true;
-      sel.add(o);
-    });
-    sel.onchange = ()=>{ mapping[i] = +sel.value; clearHistory(); applyMapping(); renderRemap(); };
+    const target=mapping[i]??i;
+    const sel=colorButton(colors[target],colors[target][0],()=>chooseColor(colors,target,j=>{mapping[i]=j;clearHistory();applyMapping();renderRemap()}));
     row.append(left, arrow, sel);
     wrap.append(row);
   });
@@ -330,7 +321,7 @@ function renderRemap(){
 
 function rotateMapping(step){
   if(!colors.length) return;
-  mapping = mapping.map(v => (v + step + colors.length) % colors.length);
+  const order=ordered(colors).map(x=>x.i); mapping=mapping.map(v=>order[(order.indexOf(v)+step+order.length)%order.length]);
   clearHistory();
   applyMapping();
   renderRemap();
@@ -428,7 +419,7 @@ function draw(){
   const counts = colors.map(()=>0); cells.forEach(v=>counts[v]++);
   $('count').textContent = `${N} × ${N} · ${N*N} piezas`;
   const tb = $('counts'); tb.innerHTML='';
-  colors.forEach((v,i)=>{
+  ordered(colors).forEach(({c:v,i})=>{
     const tr = tb.insertRow();
     const a = tr.insertCell();
     const dot = document.createElement('i'); dot.className='dot'; dot.style.background = v[1];
@@ -630,9 +621,7 @@ $('preset').onchange = ()=>{
   selected = 0; editTool='paint'; resetMapping(); clearHistory(); palette(); compute();
 };
 $('add').onclick = ()=>{
-  const next = catalog.find(c => !colors.some(v => v[0] === c[0]));
-  if(!next) return;
-  colors.push(next.slice()); resetMapping(); clearHistory(); palette(); compute();
+  const available=catalog.filter(c=>!colors.some(v=>v[0]===c[0])); if(!available.length)return; chooseColor(available,-1,j=>{colors.push(available[j].slice());resetMapping();clearHistory();palette();compute()});
 };
 ['size','bright','contrast','dither','mode'].forEach(id => $(id).oninput = compute);
 $('grid').onchange = draw;
